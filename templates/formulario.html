@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block title %}Preencher dados - SaiDaDívida{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <h2 class="fw-bold mb-1">Vamos montar seu plano</h2>
+        <p class="text-muted mb-4">Responda com sinceridade. Lembre: nada é compartilhado nem identificável.</p>
+
+        <form method="POST" action="{{ url_for('formulario') }}" class="needs-validation" novalidate>
+
+            <!-- ETAPA 1: APELIDO E RENDA -->
+            <div class="card mb-4 card-section">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <span class="badge bg-success me-2">1</span> Sobre você e sua renda
+                    </h5>
+                    <div class="row g-3 mt-2">
+                        <div class="col-md-6">
+                            <label class="form-label">Como podemos te chamar? (opcional)</label>
+                            <input type="text" class="form-control" name="apelido" placeholder="Ex: João, Anônimo...">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Renda mensal (R$) *</label>
+                            <input type="number" step="0.01" min="0" class="form-control" name="renda_mensal" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Dia que recebe *</label>
+                            <input type="number" min="1" max="31" class="form-control" name="dia_recebimento" required>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ETAPA 2: GASTOS ESSENCIAIS -->
+            <div class="card mb-4 card-section">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <span class="badge bg-success me-2">2</span> Gastos essenciais (R$/mês)
+                    </h5>
+                    <p class="text-muted small">Aqueles que você precisa pagar pra viver. Deixe 0 ou em branco se não tiver.</p>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label"><i class="bi bi-house"></i> Aluguel/Financiamento</label>
+                            <input type="number" step="0.01" min="0" class="form-control" name="gasto_aluguel" value="0">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label"><i class="bi bi-basket"></i> Alimentação</label>
+                            <input type="number" step="0.01" min="0" class="form-control" name="gasto_alimentacao" value="0">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label"><i class="bi bi-lightning"></i> Energia elétrica</label>
+                            <input type="number" step="0.01" min="0" class="form-control" name="gasto_energia" value="0">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label"><i class="bi bi-droplet"></i> Água</label>
+                            <input type="number" step="0.01" min="0" class="form-control" name="gasto_agua" value="0">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label"><i class="bi bi-bus-front"></i> Transporte</label>
+                            <input type="number" step="0.01" min="0" class="form-control" name="gasto_transporte" value="0">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label"><i class="bi bi-heart-pulse"></i> Saúde</label>
+                            <input type="number" step="0.01" min="0" class="form-control" name="gasto_saude" value="0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ETAPA 3: GASTOS NÃO-ESSENCIAIS -->
+            <div class="card mb-4 card-section">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <span class="badge bg-warning text-dark me-2">3</span> Gastos não-essenciais (R$/mês)
+                    </h5>
+                    <p class="text-muted small">Os "cortáveis". O sistema vai considerar reduzir/eliminar esses.</p>
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label"><i class="bi bi-play-circle"></i> Streaming/Assinaturas</label>
+                            <input type="number" step="0.01" min="0" class="form-control" name="gasto_streaming" value="0">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label"><i class="bi bi-cup-straw"></i> Lazer/Restaurantes</label>
+                            <input type="number" step="0.01" min="0" class="form-control" name="gasto_lazer" value="0">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label"><i class="bi bi-bag"></i> Compras supérfluas</label>
+                            <input type="number" step="0.01" min="0" class="form-control" name="gasto_compras" value="0">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label"><i class="bi bi-three-dots"></i> Outros</label>
+                            <input type="number" step="0.01" min="0" class="form-control" name="gasto_outros_nao" value="0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ETAPA 4: DÍVIDA -->
+            <div class="card mb-4 card-section">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <span class="badge bg-danger me-2">4</span> Sobre sua dívida
+                    </h5>
+                    <div class="row g-3">
+                        <div class="col-md-5">
+                            <label class="form-label">Descrição</label>
+                            <input type="text" class="form-control" name="descricao_divida" placeholder="Ex: Cartão de crédito">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Valor total (R$) *</label>
+                            <input type="number" step="0.01" min="0" class="form-control" name="valor_divida" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Juros ao mês (%)</label>
+                            <input type="number" step="0.01" min="0" class="form-control" name="juros_mensal" value="0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ETAPA 5: RENDA EXTRA -->
+            <div class="card mb-4 card-section">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <span class="badge bg-info text-dark me-2">5</span> Renda extra
+                    </h5>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Tem disponibilidade pra fazer renda extra?</label>
+                            <select class="form-select" name="disponibilidade_extra">
+                                <option value="nao">Não, no momento não consigo</option>
+                                <option value="talvez">Talvez, depende</option>
+                                <option value="sim" selected>Sim, posso me organizar</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Quanto acha que consegue ganhar a mais (R$/mês)?</label>
+                            <input type="number" step="0.01" min="0" class="form-control" name="valor_renda_extra" value="0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-success btn-lg px-5">
+                    <i class="bi bi-magic"></i> Gerar meu plano
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

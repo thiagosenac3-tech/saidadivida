@@ -1,0 +1,170 @@
+/* =====================================================
+   SaiDaDívida - Estilos customizados
+   ===================================================== */
+
+:root {
+    --cor-primaria: #10b981;
+    --cor-primaria-dark: #059669;
+    --cor-fundo: #0f172a;
+    --cor-card: #1e293b;
+    --cor-card-hover: #334155;
+    --cor-texto: #f1f5f9;
+    --cor-texto-muted: #94a3b8;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.bg-dark-custom {
+    background-color: #0a0f1d !important;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+    letter-spacing: -0.5px;
+}
+
+/* HERO */
+.hero-section {
+    min-height: 60vh;
+}
+
+.hero-section h1 {
+    letter-spacing: -1px;
+    line-height: 1.1;
+}
+
+/* CARDS */
+.card {
+    background-color: var(--cor-card);
+    border: 1px solid rgba(255,255,255,0.05);
+    color: var(--cor-texto);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.card-feature:hover {
+    transform: translateY(-5px);
+    background-color: var(--cor-card-hover);
+    border-color: var(--cor-primaria);
+}
+
+.card-section {
+    background-color: var(--cor-card);
+}
+
+.card-title {
+    color: var(--cor-texto);
+    font-weight: 600;
+}
+
+/* FORM */
+.form-label {
+    color: var(--cor-texto-muted);
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.form-control, .form-select {
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    color: var(--cor-texto);
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #0f172a;
+    color: var(--cor-texto);
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.25);
+}
+
+.form-control::placeholder {
+    color: #64748b;
+}
+
+/* CARDS DE ESTATÍSTICA */
+.stat-card {
+    border-radius: 12px;
+    border-left: 4px solid;
+}
+
+.stat-card small {
+    color: var(--cor-texto-muted);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+}
+
+.stat-card h4 {
+    margin-top: 0.5rem;
+    font-weight: 700;
+}
+
+.stat-renda { border-left-color: #10b981; }
+.stat-essencial { border-left-color: #3b82f6; }
+.stat-naoessencial { border-left-color: #f59e0b; }
+.stat-divida { border-left-color: #ef4444; }
+
+/* CENÁRIO */
+.cenario-card {
+    background: linear-gradient(135deg, #1e293b 0%, #0f3a2e 100%);
+    border: 1px solid var(--cor-primaria);
+}
+
+.cenario-card-extra {
+    background: linear-gradient(135deg, #1e293b 0%, #0c4a6e 100%);
+    border: 1px solid #0ea5e9;
+}
+
+/* BOTÕES */
+.btn-success {
+    background-color: var(--cor-primaria);
+    border-color: var(--cor-primaria);
+    font-weight: 600;
+}
+
+.btn-success:hover {
+    background-color: var(--cor-primaria-dark);
+    border-color: var(--cor-primaria-dark);
+}
+
+/* LISTA DE RECOMENDAÇÕES */
+.list-group-item {
+    background-color: transparent;
+    color: var(--cor-texto);
+    border-color: rgba(255,255,255,0.08);
+    padding: 1rem 0;
+}
+
+/* TABELA */
+.table {
+    color: var(--cor-texto);
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(16, 185, 129, 0.05);
+    color: var(--cor-texto);
+}
+
+/* FOOTER */
+footer {
+    color: var(--cor-texto-muted);
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+}

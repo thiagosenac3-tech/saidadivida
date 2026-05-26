@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Seu plano - SaiDaDívida{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <h2 class="fw-bold mb-1">📊 Seu plano personalizado</h2>
+        <p class="text-muted mb-4">Aqui está o que descobrimos a partir dos seus dados:</p>
+
+        <!-- RESUMO -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-3">
+                <div class="card stat-card stat-renda">
+                    <div class="card-body">
+                        <small>Renda mensal</small>
+                        <h4>R$ {{ "%.2f"|format(plano.renda) }}</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card stat-essencial">
+                    <div class="card-body">
+                        <small>Gastos essenciais</small>
+                        <h4>R$ {{ "%.2f"|format(plano.gastos_essenciais) }}</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card stat-naoessencial">
+                    <div class="card-body">
+                        <small>Não-essenciais (cortáveis)</small>
+                        <h4>R$ {{ "%.2f"|format(plano.gastos_nao_essenciais) }}</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card stat-divida">
+                    <div class="card-body">
+                        <small>Dívida total</small>
+                        <h4>R$ {{ "%.2f"|format(plano.total_dividas) }}</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CENÁRIO PRINCIPAL -->
+        {% if plano.viavel %}
+        <div class="card mb-4 cenario-card">
+            <div class="card-body text-center py-5">
+                <h5 class="text-uppercase text-muted mb-2">Cenário recomendado</h5>
+                <h1 class="display-3 fw-bold text-success">{{ plano.meses_para_quitar }}</h1>
+                <h4 class="mb-3">{{ 'mês' if plano.meses_para_quitar == 1 else 'meses' }} para quitar a dívida</h4>
+                <p class="lead">
+                    Cortando os gastos não-essenciais (R$ {{ "%.2f"|format(plano.gastos_nao_essenciais) }}/mês),
+                    você consegue separar
+                    <strong class="text-success">R$ {{ "%.2f"|format(plano.sobra_otimizada) }}</strong>
+                    por mês para pagar a dívida.
+                </p>
+            </div>
+        </div>
+
+        {% if plano.meses_com_renda_extra %}
+        <div class="card mb-4 cenario-card-extra">
+            <div class="card-body text-center py-5">
+                <h5 class="text-uppercase text-muted mb-2">
+                    <i class="bi bi-stars"></i> Com renda extra de R$ {{ "%.2f"|format(plano.renda_extra) }}
+                </h5>
+                <h1 class="display-3 fw-bold text-info">{{ plano.meses_com_renda_extra }}</h1>
+                <h4>{{ 'mês' if plano.meses_com_renda_extra == 1 else 'meses' }} para quitar a dívida</h4>
+                <p class="text-muted mt-2">
+                    Você economizaria <strong>{{ plano.meses_para_quitar - plano.meses_com_renda_extra }}
+                    {{ 'mês' if (plano.meses_para_quitar - plano.meses_com_renda_extra) == 1 else 'meses' }}</strong>
+                    com essa renda adicional.
+                </p>
+            </div>
+        </div>
+        {% endif %}
+
+        {% else %}
+        <div class="alert alert-danger">
+            <h5><i class="bi bi-exclamation-triangle-fill"></i> Cenário inviável atualmente</h5>
+            <p class="mb-0">
+                Mesmo cortando todos os gastos não-essenciais, sua renda não cobre os essenciais.
+                Você precisa <strong>aumentar a renda</strong> ou <strong>renegociar a dívida</strong>
+                antes de conseguir economizar para quitação.
+            </p>
+        </div>
+        {% endif %}
+
+        <!-- RECOMENDAÇÕES -->
+        <div class="card mb-4 card-section">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-lightbulb"></i> Recomendações pra você</h5>
+                <ul class="list-group list-group-flush">
+                    {% for rec in plano.recomendacoes %}
+                    <li class="list-group-item">{{ rec }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <!-- AÇÕES -->
+        <div class="text-center mt-4">
+            <a href="{{ url_for('formulario') }}" class="btn btn-outline-light me-2">
+                <i class="bi bi-arrow-repeat"></i> Refazer planejamento
+            </a>
+            <a href="{{ url_for('historico') }}" class="btn btn-success">
+                <i class="bi bi-clock-history"></i> Ver histórico
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

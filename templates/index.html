@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}SaiDaDívida - Planejador Financeiro{% endblock %}
+
+{% block content %}
+<div class="row align-items-center hero-section">
+    <div class="col-lg-6">
+        <h1 class="display-4 fw-bold mb-4">
+            Saia das dívidas com um <span class="text-success">plano</span>, não com sorte.
+        </h1>
+        <p class="lead text-muted mb-4">
+            Responda algumas perguntas rápidas sobre sua renda e gastos.
+            O SaiDaDívida monta um planejamento personalizado pra você quitar
+            suas dívidas no menor tempo possível — sem precisar conectar conta
+            bancária, sem CPF, sem cadastro pesado.
+        </p>
+        <a href="{{ url_for('formulario') }}" class="btn btn-success btn-lg px-4 me-2">
+            <i class="bi bi-rocket-takeoff"></i> Começar planejamento
+        </a>
+        <a href="{{ url_for('historico') }}" class="btn btn-outline-light btn-lg px-4">
+            Ver exemplos
+        </a>
+    </div>
+    <div class="col-lg-6 text-center">
+        <i class="bi bi-graph-up-arrow display-1 text-success" style="font-size: 12rem;"></i>
+    </div>
+</div>
+
+<hr class="my-5">
+
+<div class="row text-center g-4">
+    <div class="col-md-4">
+        <div class="card h-100 card-feature">
+            <div class="card-body">
+                <i class="bi bi-shield-lock-fill display-4 text-success mb-3"></i>
+                <h5 class="card-title">100% Anônimo</h5>
+                <p class="card-text text-muted">
+                    Não pedimos CPF, conta, senha ou dados sensíveis.
+                    Só números que você já conhece.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 card-feature">
+            <div class="card-body">
+                <i class="bi bi-calculator-fill display-4 text-success mb-3"></i>
+                <h5 class="card-title">Cálculo inteligente</h5>
+                <p class="card-text text-muted">
+                    O sistema identifica gastos cortáveis e mostra
+                    em quantos meses você quita a dívida.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 card-feature">
+            <div class="card-body">
+                <i class="bi bi-lightbulb-fill display-4 text-success mb-3"></i>
+                <h5 class="card-title">Recomendações reais</h5>
+                <p class="card-text text-muted">
+                    Receba alertas personalizados e simule cenários
+                    com renda extra ou cortes maiores.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

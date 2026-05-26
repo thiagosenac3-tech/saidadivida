@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Histórico - SaiDaDívida{% endblock %}
+
+{% block content %}
+<h2 class="fw-bold mb-1">📚 Histórico de Planos</h2>
+<p class="text-muted mb-4">Todos os planejamentos gerados no sistema (anônimos).</p>
+
+{% if planos %}
+<div class="card card-section">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Apelido</th>
+                        <th>Renda</th>
+                        <th>Economia mensal</th>
+                        <th>Meses para quitar</th>
+                        <th>Com renda extra</th>
+                        <th>Data</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in planos %}
+                    <tr>
+                        <td>#{{ p.id_plano }}</td>
+                        <td>{{ p.apelido }}</td>
+                        <td>R$ {{ "%.2f"|format(p.renda_mensal) }}</td>
+                        <td>R$ {{ "%.2f"|format(p.valor_economia_mensal) }}</td>
+                        <td>
+                            <span class="badge bg-success">{{ p.meses_para_quitar }} {{ 'mês' if p.meses_para_quitar == 1 else 'meses' }}</span>
+                        </td>
+                        <td>
+                            {% if p.meses_com_renda_extra %}
+                                <span class="badge bg-info">{{ p.meses_com_renda_extra }} {{ 'mês' if p.meses_com_renda_extra == 1 else 'meses' }}</span>
+                            {% else %}
+                                <span class="text-muted">—</span>
+                            {% endif %}
+                        </td>
+                        <td><small>{{ p.data_geracao.strftime('%d/%m/%Y %H:%M') if p.data_geracao else '' }}</small></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-info">
+    Nenhum plano gerado ainda. <a href="{{ url_for('formulario') }}" class="alert-link">Crie o primeiro</a>.
+</div>
+{% endif %}
+{% endblock %}
